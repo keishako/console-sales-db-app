@@ -16,7 +16,20 @@ Each member writes the `CREATE TABLE` for their own table, tests it in Workbench
 **Naming rules**
 - Lowercase with underscores, e.g., `console_code`, `quantity_in_stock`
 - Use the field names from the approved proposal
-- Shared columns must have the same name and type in every table
+- Shared columns must have the same name and type in every table:
+
+Column | Used in | Type
+| :--- | :---: | ---: |
+`console_code` | console, game, sales_transaction | VARCHAR(10)
+`game_code` | games, sales_transaction | VARCHAR(10)
+`customer_number` | customer, sales_transaction | INT
+`sales_rep_id` | sales_rep, sales_transaction | INT
+
+Keywords:
+- `PRIMARY KEY` - column that identifies each row. Each table needs one
+- `AUTO_INCREMENT` - for INT keys, MySQL numbers the rows automatically
+- `NOT NULL` - field can't be left empty
+- `FOREIGN KEY ... REFERENCES ...` - links to another table, value must already exist there
 
 ## Sample data (Workbench)
 Each member writes the `INSERT` statements for their own tables.
