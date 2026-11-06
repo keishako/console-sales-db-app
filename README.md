@@ -9,6 +9,7 @@
 ## Team habits
 - Always pull before you start working (Sync changes in VS Code).
 - Commit often.
+- Push when your part works.
 
 ## Database tables
 Each member writes the `CREATE TABLE` for their own table, tests it in Workbench, then send here.
