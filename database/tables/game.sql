@@ -1,13 +1,14 @@
-DROP DATABASE IF EXISTS console_sales_db;
-CREATE DATABASE console_sales_db;
+CREATE DATABASE IF NOT EXISTS console_sales_db;
 USE console_sales_db;
 
 CREATE TABLE game (
-    -- Notes:
-    -- fields from the proposal
-    -- game_code as primary key
-    -- foreign key on console_code -> console
-    -- Delete these comments when done
-
-    -- edit here
+    `game_code` VARCHAR(10) NOT NULL,
+    `game_title` VARCHAR(100) NOT NULL,
+    `console_code` VARCHAR(10) NOT NULL,
+    `price` DECIMAL(10,2) NOT NULL,
+    `quantity_in_stock` INT NOT NULL DEFAULT 0,
+    `discontinued` BOOLEAN NOT NULL DEFAULT FALSE,
+    
+    PRIMARY KEY (`game_code`),
+    FOREIGN KEY (`console_code`) REFERENCES console(`console_code`)
 );
