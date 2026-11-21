@@ -3,10 +3,11 @@ CREATE DATABASE console_sales_db;
 USE console_sales_db;
 
 CREATE TABLE customer (
-    -- Notes:
-    -- fields from the proposal
-    -- customer_number as the primary key, auto-incremented.
-    -- Delete these comments when done
+`customer_number`INT NOT NULL AUTO_INCREMENT,
+`last_name` VARCHAR(50) NOT NULL,
+`first_name` VARCHAR(50) NOT NULL,
+`address` VARCHAR(150) NOT NULL,
+`city` VARCHAR(50) NOT NULL,
 
-    -- edit here
+PRIMARY KEY (`customer_number`)
 );
