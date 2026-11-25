@@ -49,8 +49,25 @@ INSERT INTO customer (customer_number, last_name, first_name, address, city) VAL
 ('CN15', 'Frost', 'Vera', '8443 Main Lane', 'San Diego')
 ;
 
--- INSERT INTO sales_rep (last_name, first_name, assigned_brand, date_hired, activity_status) VALUES
--- sales rep data here
+INSERT INTO sales_rep (sales_rep_id, last_name, first_name, assigned_brand, date_hired, activity_status) VALUES
+-- PlayStation
+('SR01', 'Dela Paz', 'Marco', 'PlayStation', '2003-06-16', 'Inactive'),
+('SR02', 'Villareal', 'Andrea', 'PlayStation', '2010-02-01', 'Active'),
+('SR03', 'Sandoval', 'Paolo', 'PlayStation', '2016-09-12', 'Active'),
+('SR04', 'Ocampo', 'Rafael', 'PlayStation', '2022-01-17', 'Active'),
+
+-- Xbox
+('SR05', 'Buenaventura', 'Liza', 'Xbox', '2005-03-07', 'Inactive'),
+('SR06', 'Manalastas', 'Jerome', 'Xbox', '2012-08-20', 'Active'),
+('SR07', 'Quiambao', 'Trisha', 'Xbox', '2019-11-04', 'Active'),
+('SR08', 'Arellano', 'Clarisse', 'Xbox', '2021-07-05', 'Active'),
+
+-- Nintendo
+('SR09', 'Galvez', 'Ramon', 'Nintendo', '2004-01-19', 'Inactive'),
+('SR10', 'Tolentino', 'Bea', 'Nintendo', '2011-05-23', 'Active'),
+('SR11', 'Lacson', 'Nico', 'Nintendo', '2017-04-10', 'Active'),
+('SR12', 'Pascual', 'Mika', 'Nintendo', '2020-03-02', 'Active')
+;
 
 INSERT INTO game (game_code, game_title, console_code, price, quantity_in_stock, discontinued) VALUES
 -- Xbox
@@ -78,5 +95,40 @@ INSERT INTO game (game_code, game_title, console_code, price, quantity_in_stock,
 ('G18', 'New Super Mario Bros. Wii', 'NT02', 2792.00, 0, TRUE)
 ;
 
--- INSERT INTO sales_transaction
--- sales_transaction data here
+INSERT INTO sales_transaction (transaction_date, customer_number, sales_rep_id, console_code, game_code, quantity_sold, actual_sale_price, transaction_status) VALUES
+-- Xbox
+('2006-12-10', 'CN01', 'SR05', 'XB01', NULL, 1, 5400.00, 'Completed'),
+('2008-11-22', 'CN05', 'SR05', NULL, 'G06', 2, 1950.00, 'Completed'),
+('2010-07-14', 'CN08', 'SR05', 'XB01', NULL, 1, 5300.00, 'Refunded'),
+('2014-03-18', 'CN02', 'SR06', 'XB02', NULL, 1, 7900.00, 'Completed'),
+('2016-12-05', 'CN10', 'SR06', 'XB03', NULL, 2, 9800.00, 'Completed'),
+('2018-05-21', 'CN12', 'SR06', 'XB04', NULL, 1, 12800.00, 'Cancelled'),
+('2020-11-15', 'CN06', 'SR07', 'XB05', NULL, 1, 32000.00, 'Completed'),
+('2021-12-18', 'CN14', 'SR08', NULL, 'G02', 2, 3400.00, 'Completed'),
+('2023-08-09', 'CN03', 'SR07', 'XB06', NULL, 1, 18500.00, 'Completed'),
+('2025-04-12', 'CN11', 'SR08', NULL, 'G03', 1, 3490.00, 'Refunded'),
+
+-- PlayStation
+('2007-12-20', 'CN04', 'SR01', 'PS02', NULL, 1, 6900.00, 'Completed'),
+('2022-03-05', 'CN02', 'SR03', NULL, 'G07', 2, 2200.00, 'Completed'),
+('2005-06-11', 'CN07', 'SR01', 'PS01', NULL, 1, 3900.00, 'Completed'),
+('2010-05-10', 'CN02', 'SR02', NULL, 'G12', 2, 1700.00, 'Completed'),
+('2009-11-07', 'CN06', 'SR01', NULL, 'G10', 1, 4900.00, 'Refunded'),
+('2014-04-26', 'CN01', 'SR02', 'PS03', NULL, 1, 11900.00, 'Completed'),
+('2017-02-10', 'CN08', 'SR03', 'PS04', NULL, 1, 14900.00, 'Cancelled'),
+('2022-11-05', 'CN03', 'SR02', 'PS05', NULL, 1, 24900.00, 'Completed'),
+('2025-01-15', 'CN09', 'SR03', 'PS06', NULL, 2, 26900.00, 'Completed'),
+('2026-03-07', 'CN04', 'SR04', 'PS07', NULL, 1, 41900.00, 'Completed'),
+
+-- Nintendo
+('2005-08-14', 'CN13', 'SR09', 'NT01', NULL, 1, 3400.00, 'Completed'),
+('2008-09-15', 'CN05', 'SR09', 'NT02', NULL, 1, 4400.00, 'Completed'),
+('2012-11-20', 'CN10', 'SR10', NULL, 'G17', 2, 2300.00, 'Completed'),
+('2015-06-30', 'CN12', 'SR10', 'NT04', NULL, 1, 5900.00, 'Completed'),
+('2020-04-18', 'CN14', 'SR12', NULL, 'G15', 1, 2500.00, 'Completed'),
+('2023-06-25', 'CN01', 'SR10', NULL, 'G16', 2, 2700.00, 'Refunded'),
+('2020-12-10', 'CN03', 'SR11', 'NT06', NULL, 1, 15900.00, 'Completed'),
+('2025-08-05', 'CN07', 'SR12', NULL, 'G13', 1, 4100.00, 'Cancelled'),
+('2025-11-14', 'CN09', 'SR10', NULL, 'G14', 2, 2900.00, 'Completed'),
+('2024-05-22', 'CN11', 'SR11', NULL, 'G18', 1, 2795.00, 'Completed')
+;
