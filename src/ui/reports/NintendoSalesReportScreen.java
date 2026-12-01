@@ -42,7 +42,7 @@ public class NintendoSalesReportScreen extends JFrame {
     private final JLabel unitsSoldLabel = new JLabel("Total Units Sold: 0");
 
     private final NumberFormat currencyFormat =
-        NumberFormat.getCurrencyInstance(new Locale("en", "PH"));
+        NumberFormat.getCurrencyInstance(Locale.of("en", "PH"));
 
     public NintendoSalesReportScreen() {
         setTitle("Yearly Nintendo Sales Report per Console");

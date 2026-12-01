@@ -2,7 +2,6 @@ package ui.records;
 
 import java.awt.*;
 import java.sql.SQLException;
-import java.sql.SQLIntegrityConstraintViolationException;
 import java.time.*;
 import java.util.List;
 
