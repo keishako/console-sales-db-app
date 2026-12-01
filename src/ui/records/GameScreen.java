@@ -141,6 +141,10 @@ public class GameScreen extends JFrame {
         if(code == null) return;
         try {
             Game existing = gameDao.getById(code);
+            if(existing == null) {
+                showError("Game not found.");
+                return;
+            }
             Game g = showForm(existing);
             if(g == null) return;
             gameDao.update(g);
@@ -277,7 +281,7 @@ public class GameScreen extends JFrame {
         }
 
         if(price < 0 || stock < 0) {
-            showError("Price and stock canot be negative.");
+            showError("Price and stock cannot be negative.");
             return null;
         }
 

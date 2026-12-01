@@ -15,6 +15,7 @@ public class ConsoleScreen extends JFrame {
 
     private final ConsoleDAO consoleDao = new ConsoleDAO();
 
+    private final JComboBox<String> filterBox = new JComboBox<>(new String[] {"All consoles", "Discontinued only"});
     private final DefaultTableModel tableModel = new DefaultTableModel(
         new String[]{"Code", "Name", "Brand", "Release Year",
                      "Price", "Stock", "Discontinued"}, 0
@@ -36,6 +37,10 @@ public class ConsoleScreen extends JFrame {
 
         add(new JScrollPane(table), BorderLayout.CENTER);
 
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        top.add(new JLabel("Show:"));
+        top.add(filterBox);
+
         JPanel buttons = new JPanel();
 
         JButton addButton = new JButton("Add");
@@ -50,8 +55,10 @@ public class ConsoleScreen extends JFrame {
         buttons.add(viewButton);
         buttons.add(backButton);
 
+        add(top, BorderLayout.NORTH);
         add(buttons, BorderLayout.SOUTH);
 
+        filterBox.addActionListener(e -> loadTable());
         addButton.addActionListener(e -> addConsole());
         updateButton.addActionListener(e -> updateConsole());
         deleteButton.addActionListener(e -> deleteConsole());
@@ -65,7 +72,12 @@ public class ConsoleScreen extends JFrame {
         tableModel.setRowCount(0);
 
         try {
-            List<Console> consoles = consoleDao.listAll();
+            List<Console> consoles;
+
+            if("Discontinued only".equals(filterBox.getSelectedItem()))
+                consoles = consoleDao.listDiscontinued();
+            else
+                consoles = consoleDao.listAll();
 
             for (Console c : consoles) {
                 tableModel.addRow(new Object[]{
@@ -149,6 +161,8 @@ public class ConsoleScreen extends JFrame {
 
             JOptionPane.showMessageDialog(this, "Console deleted successfully!");
 
+        } catch(SQLIntegrityConstraintViolationException e) {
+            showError("This console has games or sales records and cannot be deleted.\n" + "Mark it as discontinued instead.");
         } catch (SQLException e) {
             showError("Unable to delete console: " + e.getMessage());
         }
