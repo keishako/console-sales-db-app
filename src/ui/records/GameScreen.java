@@ -32,7 +32,7 @@ public class GameScreen extends JFrame {
     private final JTable table = new JTable(tableModel);
     public GameScreen() {
         setTitle("Game Records");
-        setSize(1000, 700);         // temporary, will change when MainMenu is finished
+        setSize(1000, 700);         
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);     // close only this window, not whole app
 
@@ -80,7 +80,7 @@ public class GameScreen extends JFrame {
     private void loadFilter() {
         filterBox.addItem(ALL);
         try {
-            for(Console c : consoleDao.listAll()) {         // assuming consoleDAO.java is done
+            for(Console c : consoleDao.listAll()) {         
                 filterBox.addItem(c.getConsoleCode());
             }
         } catch(SQLException e) {
@@ -212,7 +212,7 @@ public class GameScreen extends JFrame {
         JCheckBox discontinuedBox = new JCheckBox("Discontinued");
 
         try{
-            for(Console c : consoleDao.listAll()) {         // assuming consoleDAO.java is done
+            for(Console c : consoleDao.listAll()) {         
                 consoleBox.addItem(c.getConsoleCode());
             }       
         } catch(SQLException e) {
