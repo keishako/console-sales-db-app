@@ -122,6 +122,10 @@ public class SalesRepScreen extends JFrame {
         if (id == null) return;
         try {
             SalesRep existing = salesRepDao.getById(id);
+            if(existing == null) {
+                showError("Sales rep not found.");
+                return;
+            }
             SalesRep sr = showForm(existing);
             if (sr == null) return;
             salesRepDao.update(sr);
@@ -222,6 +226,13 @@ public class SalesRepScreen extends JFrame {
         }
         if (id.length() > 10) {
             showError("Sales Rep ID must be at most 10 characters.");
+            return null;
+        }
+
+        try{
+            java.time.LocalDate.parse(dateHired);
+        } catch(java.time.format.DateTimeParseException e) {
+            showError("Date hired must be in YYYY-MM-DD format (e.g. 2026-12-01).");
             return null;
         }
 

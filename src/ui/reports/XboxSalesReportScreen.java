@@ -18,7 +18,7 @@ public class XboxSalesReportScreen extends JFrame {
     private final JComboBox<Integer> yearBox = new JComboBox<>();
     private final JLabel summaryLabel = new JLabel(" ");
     private final DefaultTableModel tableModel = new DefaultTableModel(
-        new String[] {"Console", "Brand", "Transactions", "Units Sold", "Total Sales", "Average per Transaction"}, 0) {
+        new String[] {"Console", "Stock", "Transactions", "Units Sold", "Total Sales", "Average per Transaction"}, 0) {
         public boolean isCellEditable(int row, int column) {
             return false;
         }
@@ -73,7 +73,7 @@ public class XboxSalesReportScreen extends JFrame {
         }
     }
 
-    // runs the PlayStation report for the selected year (shared method in ReportDAO)
+    // runs the Xbox report for the selected year (shared method in ReportDAO)
     private void generateReport() {
         tableModel.setRowCount(0);      // clear old results
         summaryLabel.setText(" ");
@@ -99,7 +99,7 @@ public class XboxSalesReportScreen extends JFrame {
             for(ConsoleSalesRow r : rows) {
                 tableModel.addRow(new Object[] {
                     r.getConsoleName(),
-                    r.getBrand(),
+                    r.getQuantityInStock(),
                     r.getNumberOfTransactions(),
                     r.getUnitsSold(),
                     String.format("%,.2f", r.getTotalSales()),
@@ -122,7 +122,7 @@ public class XboxSalesReportScreen extends JFrame {
         JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // temporary screen testing (WILL REMOVE WHEN MAIN MENU IS FINISH)
+    
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new XboxSalesReportScreen().setVisible(true));
     }
