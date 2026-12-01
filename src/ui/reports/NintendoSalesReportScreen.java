@@ -45,7 +45,7 @@ public class NintendoSalesReportScreen extends JFrame {
         NumberFormat.getCurrencyInstance(new Locale("en", "PH"));
 
     public NintendoSalesReportScreen() {
-        setTitle("Nintendo Sales Report");
+        setTitle("Yearly Nintendo Sales Report per Console");
         setSize(1200, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

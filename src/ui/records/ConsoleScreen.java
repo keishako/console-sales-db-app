@@ -30,7 +30,7 @@ public class ConsoleScreen extends JFrame {
 
     public ConsoleScreen() {
         setTitle("Console Records");
-        setSize(1100, 700);
+        setSize(1000, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout());
