@@ -18,7 +18,7 @@ public class MainMenu extends JFrame {
 
     public MainMenu() {
         setTitle("Console Sales");
-        setSize(640, 380);
+        setSize(1000, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
