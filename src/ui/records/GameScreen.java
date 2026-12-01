@@ -167,7 +167,7 @@ public class GameScreen extends JFrame {
             JOptionPane.showMessageDialog(this, "Game deleted!");
             loadTable();
         } catch(SQLIntegrityConstraintViolationException e) {
-            showError("This game has sales records and cannot be deleted.\n" + "Mark it as discontinued instead.");
+            showError("This game has sales records and cannot be deleted.");
         } catch(SQLException e) {
             showError("Could not delete game: " + e.getMessage());
         }

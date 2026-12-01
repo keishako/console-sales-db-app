@@ -162,7 +162,7 @@ public class ConsoleScreen extends JFrame {
             JOptionPane.showMessageDialog(this, "Console deleted successfully!");
 
         } catch(SQLIntegrityConstraintViolationException e) {
-            showError("This console has games or sales records and cannot be deleted.\n" + "Mark it as discontinued instead.");
+            showError("This console has games or sales records and cannot be deleted.");
         } catch (SQLException e) {
             showError("Unable to delete console: " + e.getMessage());
         }

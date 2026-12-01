@@ -148,7 +148,7 @@ public class SalesRepScreen extends JFrame {
             JOptionPane.showMessageDialog(this, "Sales rep deleted!");
             loadTable();
         } catch (SQLIntegrityConstraintViolationException e) {
-            showError("This sales rep has sales records and cannot be deleted.\nMark them as Inactive instead.");
+            showError("This sales rep has sales records and cannot be deleted.");
         } catch (SQLException e) {
             showError("Could not delete sales rep: " + e.getMessage());
         }
