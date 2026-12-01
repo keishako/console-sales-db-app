@@ -27,7 +27,7 @@ public class XboxSalesReportScreen extends JFrame {
     private final JTable table = new JTable(tableModel);
 
     public XboxSalesReportScreen() {
-        setTitle("Yearly Xbox Sales Report");
+        setTitle("Yearly Xbox Sales Report per Console");
         setSize(1000, 700);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
