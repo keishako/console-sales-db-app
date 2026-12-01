@@ -120,7 +120,6 @@ public class AverageSalesReportScreen extends JFrame {
         JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // temporary screen testing (WILL REMOVE WHEN MAIN MENU IS FINISH)
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new AverageSalesReportScreen().setVisible(true));
     }

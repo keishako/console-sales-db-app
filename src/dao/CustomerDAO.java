@@ -109,4 +109,19 @@ public class CustomerDAO {
         return customers;
     }
 
+    // for city dropdown (every city that has customers)
+    public List<String> listCities() throws SQLException {
+        String sql = "SELECT DISTINCT city FROM customer ORDER BY city";
+        List<String> cities = new ArrayList<>();
+        try(Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
+                while(rs.next()) {
+                    cities.add(rs.getString("city"));
+                }
+            }
+
+        return cities;
+    }
+
 }

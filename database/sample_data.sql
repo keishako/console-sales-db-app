@@ -112,7 +112,7 @@ INSERT INTO sales_transaction (transaction_date, customer_number, sales_rep_id, 
 ('2007-12-20', 'CN04', 'SR01', 'PS02', NULL, 1, 6900.00, 'Completed'),
 ('2022-03-05', 'CN02', 'SR03', NULL, 'G07', 2, 2200.00, 'Completed'),
 ('2005-06-11', 'CN07', 'SR01', 'PS01', NULL, 1, 3900.00, 'Completed'),
-('2010-05-10', 'CN02', 'SR02', NULL, 'G12', 2, 1700.00, 'Completed'),
+('2010-12-10', 'CN02', 'SR02', NULL, 'G12', 2, 1700.00, 'Completed'),
 ('2009-11-07', 'CN06', 'SR01', NULL, 'G10', 1, 4900.00, 'Refunded'),
 ('2014-04-26', 'CN01', 'SR02', 'PS03', NULL, 1, 11900.00, 'Completed'),
 ('2017-02-10', 'CN08', 'SR03', 'PS04', NULL, 1, 14900.00, 'Cancelled'),
@@ -130,5 +130,10 @@ INSERT INTO sales_transaction (transaction_date, customer_number, sales_rep_id, 
 ('2020-12-10', 'CN03', 'SR11', 'NT06', NULL, 1, 15900.00, 'Completed'),
 ('2025-08-05', 'CN07', 'SR12', NULL, 'G13', 1, 4100.00, 'Cancelled'),
 ('2025-11-14', 'CN09', 'SR10', NULL, 'G14', 2, 2900.00, 'Completed'),
-('2024-05-22', 'CN11', 'SR11', NULL, 'G18', 1, 2795.00, 'Completed')
+('2024-05-22', 'CN11', 'SR11', NULL, 'G18', 1, 2795.00, 'Completed'),
+
+-- extra sales so avg differs from total (for demo)
+('2020-12-20', 'CN09', 'SR07', 'XB05', NULL, 2, 31500.00, 'Completed'),
+('2020-08-02', 'CN12', 'SR12', 'NT06', NULL, 2, 15800.00, 'Completed'),
+('2020-06-10', 'CN05', 'SR04', 'PS06', NULL, 1, 26500.00, 'Completed')
 ;
