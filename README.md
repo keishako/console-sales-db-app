@@ -1,13 +1,16 @@
 # Console Sales Management System
+CCINFOM DB App Project, Physical Console Sales over the years (XBOX, PS, NINTENDO)
+
+A Java Swing + MySQL application for managing console and game sales records and generating yearly sales report, built as one integrated three-tier database app.
 
 ## Setup
 - Clone this repo in VS Code `gh repo clone keishako/console-sales-db-app`
 - In SQL Workbench, run `database/schema.sql`, then `database/sample_data.sql`
 - Copy `db.properties.example`, rename the copy to `db.properties`, and put your own MySQL password
-- (WIP)
+- Run `src/Main.java`. It prints "Connected!" and opens the main menu.
 > `db.properties` is in `.gitignore`. Never push it.
 
-## Folder structure (WIP)
+## Folder structure
 ```
 .vscode/settings.json - tells VS Code: code is in src/, libraries in lib/
 database/
@@ -17,10 +20,12 @@ database/
 lib/
   mysql-connector-j-26.10.0.jar   - MySQL driver (this lets Java talk to MySQL)
 src/
-  db/DBConnection/java    - opens the database application
+  db/DBConnection.java    - opens the database connection
   model/                  - one class per table
   dao/                    - all SQL lives here
-  ui/                     - Swing windows only
+  ui/MainMenu.java        - main window with 9 buttons
+  ui/records              - 5 record screens
+  ui/reports              - 4 report screens
   Main.java               - starts the app (where u run)
 db.properties.example     - copy then rename db.properties (put your password, DONT PUSH)
 ```
@@ -42,7 +47,7 @@ Each member writes the `CREATE TABLE` for their own table, tests it in Workbench
 Column | Used in | Type
 | :--- | :---: | ---: |
 `console_code` | console, game, sales_transaction | VARCHAR(10)
-`game_code` | games, sales_transaction | VARCHAR(10)
+`game_code` | game, sales_transaction | VARCHAR(10)
 `customer_number` | customer, sales_transaction | VARCHAR(10)
 `sales_rep_id` | sales_rep, sales_transaction | VARCHAR(10)
 
@@ -66,13 +71,15 @@ Each member writes the `INSERT` statements for their own tables.
 - **console**: real consoles and release years
 - **game**: real game titles
 - **customer / sales_rep**: fictional names and addresses only. NO REAL PEOPLE.
-- **sales_transaction**: 30 rows
+- **sales_transaction**: 33 rows
   - spread across several years, all 3 brands
   - transaction date must be after the console's release year
-  - fill in either `console_cod` or `game_code` but NEVER BOTH
+  - fill in either `console_code` or `game_code` but NEVER BOTH
   - include some Cancelled and Refunded rows
   - some rows with qty 2 or more
   - sale price close to the unit price
+ 
+Google Sheets: https://docs.google.com/spreadsheets/d/1ex1tnOR5ysF9L3DY0MooDxoWO8e1kZp63sk6bDxZsxM/edit?usp=sharing
  
 ## Java
 
