@@ -4,8 +4,6 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -87,11 +85,7 @@ public class CustomerScreen extends JFrame {
         filterBox.removeAllItems();
         filterBox.addItem(ALL);
         try {
-            Set<String> cities = new TreeSet<>();
-            for(Customer c : customerDao.listAll()) {
-                cities.add(c.getCity());
-            }
-            for(String city : cities) {
+            for(String city : customerDao.listCities()) {
                 filterBox.addItem(city);
             }
         } catch(SQLException e) {
@@ -289,7 +283,6 @@ public class CustomerScreen extends JFrame {
         JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    // temporary screen testing (WILL REMOVE WHEN MAIN MENU IS FINISH)
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new CustomerScreen().setVisible(true));
     }
